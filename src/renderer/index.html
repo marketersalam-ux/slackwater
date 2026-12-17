@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' file:; worker-src 'self' blob:;">
+<title>Slackwater — load the ship before the tide turns</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">⚓</div>
+    <div>
+      <h1>Slackwater</h1>
+      <p>Load the ship before the tide turns. Your breath is the crane.</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <span id="mode-badge" class="badge">Not started</span>
+    <button id="btn-help" class="ghost" type="button">How to play</button>
+    <button id="btn-data" class="ghost" type="button">Consent &amp; data</button>
+  </div>
+</header>
+
+<main>
+  <section class="stage-wrap" aria-label="Harbour">
+    <canvas id="stage" width="880" height="560"></canvas>
+    <div id="banner" class="banner" role="status" aria-live="polite"></div>
+    <div class="stage-foot">
+      <span id="hint-line">Choose how the crane reads you, then start the shift.</span>
+      <span id="validation-line" class="validation"></span>
+    </div>
+  </section>
+
+  <aside class="rail">
+    <section class="card" aria-label="Shift">
+      <div class="row between"><h2 id="level-name">Dawn shift</h2><span id="tide" class="tide">Tide 2:30</span></div>
+      <div class="score-row">
+        <div><span class="num" id="score">0</span><label>Score</label></div>
+        <div><span class="num" id="placed">0/6</span><label>Loaded</label></div>
+        <div><span class="num" id="combo">×0</span><label>Clean streak</label></div>
+        <div><span class="num" id="list">0.0°</span><label>Ship list</label></div>
+      </div>
+      <div class="manifest" id="manifest" aria-label="Manifest"></div>
+      <div class="row gap">
+        <select id="level-select" aria-label="Choose shift">
+          <option value="0">Dawn shift — learn the crane</option>
+          <option value="1">Midday rush — fragile cargo</option>
+          <option value="2">Dusk — weather coming</option>
+        </select>
+        <button id="btn-restart" class="ghost" type="button">Restart shift</button>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Live signals">
+      <h2>What the crane feels</h2>
+      <canvas id="breath-line" width="300" height="54" aria-hidden="true"></canvas>
+      <ul class="signals">
+        <li><span>Breathing</span><strong id="sig-rate">—</strong></li>
+        <li><span>Pulse</span><strong id="sig-pulse">—</strong></li>
+        <li><span>Harbour wind</span><strong id="sig-wind">calm</strong></li>
+        <li><span>Crew</span><strong id="sig-crew">waiting</strong></li>
+      </ul>
+      <p class="fineprint" id="signal-note">Slow readings take a little while to arrive. The sway answers your breathing straight away.</p>
+      <div id="clip-wrap" class="clip-wrap" hidden>
+        <video id="clip-preview" muted loop playsinline></video>
+        <span>Sample clip feeding the SDK — not a live camera.</span>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Controls">
+      <h2>Crane controls</h2>
+      <label class="check"><input type="checkbox" id="opt-handsfree"> Hands-free: trolley sweeps itself, double-blink releases</label>
+      <label class="check"><input type="checkbox" id="opt-reduced"> Reduced motion: gentler sway</label>
+      <label class="check"><input type="checkbox" id="opt-sound"> Harbour sounds</label>
+      <p class="fineprint">Keyboard always works: ← → move the trolley, Space releases. Double-blink release needs a live or sample-clip session.</p>
+      <button id="btn-release" class="primary big" type="button">Release container (Space)</button>
+      <button id="btn-stop" class="ghost big" type="button" hidden>Stop session &amp; camera</button>
+    </section>
+  </aside>
+</main>
+
+<div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+  <div class="sheet">
+    <h2 id="overlay-title">Before the crane starts</h2>
+    <div id="overlay-body"></div>
+    <div id="overlay-actions" class="row gap wrap"></div>
+  </div>
+</div>
+
+<script src="../core/signals.js"></script>
+<script src="../core/game.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

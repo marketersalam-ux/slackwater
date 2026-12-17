@@ -1,0 +1,20 @@
+{
+  "name": "slackwater",
+  "version": "0.1.0",
+  "description": "Load the ship before the tide turns. A harbour crane game where your breathing sways the container, a blink releases it, and your pulse raises the wind. Built on the Presage SmartSpectra SDK.",
+  "main": "src/main.cjs",
+  "license": "MIT",
+  "author": "Abdus Salam (AheadKit)",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/core.test.js",
+    "smoke": "node scripts/headless-smoke.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@smartspectra/node-sdk": "3.5.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
